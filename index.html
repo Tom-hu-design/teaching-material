@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduDrive - Teaching Materials Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduDrive</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+                <button class="login-btn" onclick="openLoginModal()">Sign In</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Share Teaching Materials
+                    <span class="highlight">Effortlessly</span>
+                </h1>
+                <p class="hero-description">
+                    A secure platform designed specifically for educators to store, organize, and share course materials with students. 
+                    Streamline your teaching workflow with our intuitive file management system.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Get Started
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToFeatures()">
+                        <i class="fas fa-play"></i>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="file-preview">
+                    <div class="file-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Course Syllabus</span>
+                    </div>
+                    <div class="file-card">
+                        <i class="fas fa-file-video"></i>
+                        <span>Lecture Video</span>
+                    </div>
+                    <div class="file-card">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Assignment</span>
+                    </div>
+                    <div class="file-card">
+                        <i class="fas fa-file-image"></i>
+                        <span>Presentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose EduDrive?</h2>
+                <p>Built specifically for educators with features that matter</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Storage</h3>
+                    <p>Your teaching materials are protected with enterprise-grade security. Only authorized students can access course content.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Easy Sharing</h3>
+                    <p>Share course materials with your entire class or specific students with just a few clicks. Control access permissions easily.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3>Organized Structure</h3>
+                    <p>Organize your materials by course, semester, or topic. Find what you need quickly with our intuitive folder system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Access</h3>
+                    <p>Access your materials anywhere, anytime. Our responsive design works perfectly on all devices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Version Control</h3>
+                    <p>Keep track of document versions and changes. Never lose important updates to your course materials.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics</h3>
+                    <p>See which materials are most accessed by students. Get insights to improve your teaching effectiveness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Materials Preview -->
+    <section id="materials" class="materials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Course Materials</h2>
+                <p>Organize and access your teaching resources</p>
+            </div>
+            <div class="materials-container" id="materialsContainer">
+                <!-- Materials will be loaded here after login -->
+                <div class="login-prompt">
+                    <i class="fas fa-lock"></i>
+                    <h3>Sign in to view your materials</h3>
+                    <p>Please log in to access your course materials and teaching resources.</p>
+                    <button class="btn btn-primary" onclick="openLoginModal()">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign In to EduDrive</h2>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="teacher@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                </form>
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Email: teacher@demo.edu</p>
+                    <p>Password: demo123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduDrive</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#support">Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduDrive. Built for educators, by educators.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
